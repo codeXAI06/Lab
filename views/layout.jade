@@ -1,0 +1,54 @@
+doctype html
+html
+head
+meta(name = 'Viewport', content='Width=device-width',intial-scale=1.0)
+title= title
+link(rel='stylesheet',href='/bootstrap/css/amelia.bootstrap.css')
+link(rel='stylesheet', href='/stylesheets/style.css')
+body(class=bodyClass)
+nav.custom-navbar
+  .container
+    .navbar-header
+      a.navbar-brand(href='/') 
+        span.logo-text TASK MANAGER
+      button.navbar-toggle#nav-toggle(type='button')
+        span.icon-bar
+        span.icon-bar
+        span.icon-bar
+    .navbar-collapse#navbar-main
+      ul.nav-menu
+        li: a.nav-link(href='/about') About
+        li: a.nav-link(href='/add-task') Add Task
+        li: a.nav-link(href='/view-tasks') View Tasks
+        li: a.nav-link(href='/edit-task') Edit Task
+        li: a.nav-link(href='/delete-task') Delete Task
+        li: a.nav-link(href='/categories') Categories
+
+.container
+block content
+script(src='/javascripts/jquery-1.11.1.min.js')
+script.
+  $(document).ready(function() {
+    // Toggle mobile navigation
+    $('#nav-toggle').on('click', function() {
+      $('#navbar-main').toggleClass('active');
+      $(this).toggleClass('active');
+    });
+    
+    // Add active class to current nav item
+    $('.nav-link').each(function() {
+      if ($(this).attr('href') === window.location.pathname) {
+        $(this).addClass('active');
+        $(this).parent('li').addClass('active');
+      }
+    });
+    
+    // Navbar animation on scroll
+    $(window).on('scroll', function() {
+      if ($(this).scrollTop() > 50) {
+        $('.custom-navbar').addClass('navbar-scrolled');
+      } else {
+        $('.custom-navbar').removeClass('navbar-scrolled');
+      }
+    });
+  });
